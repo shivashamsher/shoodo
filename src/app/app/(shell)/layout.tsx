@@ -5,7 +5,8 @@ export default async function ShellLayout({ children }: { children: React.ReactN
   const [{ profile }, db] = await Promise.all([requireMe(), serverClient()]);
   const unread = must(await db.from("notifications").select("id").is("read_at", null).limit(10)).length;
   return (
-    <div className="flex">
+    // Clipped so nothing, such as flying confetti, can widen the page: phones zoom out to fit it.
+    <div className="flex overflow-x-clip">
       <a href="#main" className="fixed top-2 left-2 z-50 -translate-y-20 rounded-md bg-ink px-4 py-2 text-paper focus:translate-y-0">Skip to content</a>
       <Sidebar me={profile} unread={unread} />
       <div className="min-w-0 flex-1"><MobileTop unread={unread} />
