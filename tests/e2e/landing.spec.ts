@@ -17,9 +17,9 @@ async function crossTheLine(page: Page) {
   await expect(status).toContainText("Streak secured.");
   await expect(demo.getByText("13", { exact: true })).toBeVisible();
 
-  await demo.getByRole("checkbox", { name: /Reply to Riya/ }).check();
+  await demo.getByRole("checkbox", { name: /Reply to Siya/ }).check();
   await expect(status).toContainText("Perfect day.");
-  await demo.getByRole("checkbox", { name: /Reply to Riya/ }).uncheck();
+  await demo.getByRole("checkbox", { name: /Reply to Siya/ }).uncheck();
   await demo.getByRole("checkbox", { name: /Run 5 km/ }).uncheck();
   await expect(status).toContainText("1 more task");
   await expectNoOverflow(page);

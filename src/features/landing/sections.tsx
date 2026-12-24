@@ -92,7 +92,7 @@ export function DailyPlan() {
         <figure>
           <div role="img" aria-label="The Today page for a sample day: three of five tasks done, 60 percent, one more task to secure the streak." className="reveal rounded-lg border bg-surface p-5 shadow-[0_24px_60px_-30px_rgb(61_29_11/.35)] md:p-8">
             <div className="flex items-end justify-between gap-6">
-              <div><p className="text-sm text-muted">Thursday, March 12</p><p className="text-xl font-semibold">Good afternoon, Riya</p></div>
+              <div><p className="text-sm text-muted">Thursday, March 12</p><p className="text-xl font-semibold">Good afternoon, Siya</p></div>
               <p className="num text-5xl leading-none font-display font-semibold tracking-[-0.02em]">60%</p>
             </div>
             <ProgressBar pct={60} threshold={75} flag label="Sample day" size="lg" className="mt-14" />
@@ -169,8 +169,8 @@ export function StreakRule() {
 }
 
 const FRIENDS = [
-  { name: "Alex Moreno", pct: 100, streak: 41, note: "Perfect day" },
-  { name: "Riya Shah", pct: 80, streak: 22, note: "Focusing on thesis introduction" },
+  { name: "Gwen Moreno", pct: 100, streak: 41, note: "Perfect day" },
+  { name: "Siya Shah", pct: 80, streak: 22, note: "Focusing on thesis introduction" },
   { name: "Noor Aziz", pct: 75, streak: 13, note: "On a break" },
   { name: "Arjun Rao", pct: 60, streak: 9, note: "1 more task to go" },
   { name: "Sam Okafor", pct: 25, streak: 3, note: "Focusing" },
@@ -201,7 +201,7 @@ export function Friends() {
 }
 
 const ROOM = [
-  { name: "Riya Shah", state: "focusing", task: "Thesis introduction" },
+  { name: "Siya Shah", state: "focusing", task: "Thesis introduction" },
   { name: "Noor Aziz", state: "focusing", task: "Organic chemistry, unit 3" },
   { name: "Sam Okafor", state: "joined 4 minutes in", task: "Portfolio site" },
 ];
@@ -237,7 +237,7 @@ export function StudyRooms() {
   );
 }
 
-const CHALLENGE = [["Alex Moreno", 5], ["Riya Shah", 5], ["Sam Okafor", 4], ["Arjun Rao", 3]] as const;
+const CHALLENGE = [["Gwen Moreno", 5], ["Siya Shah", 5], ["Sam Okafor", 4], ["Arjun Rao", 3]] as const;
 export function Challenges() {
   const total = CHALLENGE.reduce((n, [, d]) => n + d, 0);
   return (

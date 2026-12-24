@@ -13,7 +13,7 @@ const TASKS = [
   { id: "problems", title: "Finish problem set 4", tag: "Study" },
   { id: "chapter", title: "Read chapter 7", tag: "Study" },
   { id: "run", title: "Run 5 km", tag: "Fitness" },
-  { id: "reply", title: "Reply to Riya", tag: "Personal" },
+  { id: "reply", title: "Reply to Siya", tag: "Personal" },
 ];
 
 /**
