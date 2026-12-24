@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Every color comes from the logo: brown, orange, lilac and cream.
+   Lilac means on your way. Orange means you crossed your line. */
+:root {
+  color-scheme: light;
+  --paper: #fef9f4; --surface: #ffffff; --sunken: #f9f0e7; --hover: #f5e9de;
+  --ink: #3d1d0b; --muted: #76574a; --faint: #7d5f51; --line: #eee0d3; --line-strong: #a08473;
+  --flame: #fe7203; --on-flame: #3d1d0b; --lilac: #c69fe9; --lilac-soft: #f3eafc; --lilac-ink: #7440a8;
+  /* orange dark enough to read as text */
+  --ember: #b34700; --ember-soft: #ffe9d6;
+  --good: #2f6f4f; --bad: #b3261e; --bad-soft: #fbeae8;
+  /* completion: lilac below the line, orange above it; the last step is a perfect day */
+  --heat-0: #f3e7db; --heat-1: #e6d6f6; --heat-2: #c69fe9; --heat-3: #ffb273; --heat-4: #fe7203;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #140903; --surface: #1f0f07; --sunken: #27140a; --hover: #311a0e;
+  --ink: #fff4ea; --muted: #d3b9a8; --faint: #bb9f8d; --line: #3a2114; --line-strong: #94786a;
+  --flame: #ff7d14; --on-flame: #3d1d0b; --lilac: #c69fe9; --lilac-soft: #35234a; --lilac-ink: #e2cbf8;
+  --ember: #ffa45c; --ember-soft: #43200a;
+  --good: #8fd3b0; --bad: #ffa198; --bad-soft: #451813;
+  --heat-0: #311a0e; --heat-1: #523a69; --heat-2: #9d78c3; --heat-3: #b9570c; --heat-4: #ff8a2b;
+}
+/* Not inline, so display type can ask for a lighter bold than body text. */
+@theme { --font-weight-medium: 600; --font-weight-semibold: 700; --font-weight-bold: 800; }
+@theme inline {
+  --color-paper: var(--paper); --color-surface: var(--surface); --color-sunken: var(--sunken); --color-hover: var(--hover);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-faint: var(--faint); --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-flame: var(--flame); --color-on-flame: var(--on-flame); --color-ember: var(--ember); --color-ember-soft: var(--ember-soft);
+  --color-lilac: var(--lilac); --color-lilac-soft: var(--lilac-soft); --color-lilac-ink: var(--lilac-ink);
+  --color-good: var(--good); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --color-heat-0: var(--heat-0); --color-heat-1: var(--heat-1); --color-heat-2: var(--heat-2); --color-heat-3: var(--heat-3); --color-heat-4: var(--heat-4);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-brand), var(--font-body), ui-rounded, system-ui, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px;
+  --animate-pop: pop 220ms cubic-bezier(.2,.9,.3,1.3); --animate-rise: rise 200ms ease-out; --animate-fade: fade 150ms ease-out;
+  --animate-float: float 1800ms ease-out forwards; --animate-confetti: confetti 1100ms cubic-bezier(.15,.7,.4,1) both;
+  @keyframes pop { 0% { transform: scale(.7) } 60% { transform: scale(1.12) } 100% { transform: scale(1) } }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+  --animate-cheer: cheer 700ms cubic-bezier(.3,1.4,.5,1);
+  @keyframes cheer { 0% { transform: none } 30% { transform: translateY(-14px) rotate(-7deg) } 60% { transform: translateY(0) rotate(5deg) } 100% { transform: none } }
+  @keyframes confetti { 0% { opacity: 1; transform: scale(0) } 55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.15), calc(var(--y) * .35 + 40px)) rotate(calc(var(--r) * 1.6)) } }
+  @keyframes float { from { opacity: 1; transform: translateY(0) } to { opacity: 0; transform: translateY(-120px) } }
+}
+@layer base {
+  * { border-color: var(--line); }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 15px; font-weight: 500; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .font-display, .num:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl) { --font-weight-semibold: 600; --font-weight-bold: 600; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+  .num:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl) { font-family: var(--font-display); }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  ::selection { background: var(--lilac); color: #3d1d0b; }
+}
+@utility num { font-variant-numeric: tabular-nums; }
+/* The logo. Origins are points on the pole, in the artwork's own coordinates. */
+.logo .logo-unfurl { transform-origin: 235px 560px; transform: scaleX(0); transition: transform 450ms cubic-bezier(.3,1.5,.5,1); }
+.logo .logo-unfurl[data-first] { transform-origin: 212px 470px; }
+.logo .logo-unfurl[data-out] { transform: none; }
+.logo .logo-ray { transform-origin: 372px 480px; transform: scale(.4); opacity: 0; transition: transform 380ms cubic-bezier(.3,1.7,.5,1) calc(120ms + var(--i) * 60ms), opacity 100ms linear calc(120ms + var(--i) * 60ms); }
+.logo .logo-ray[data-out] { transform: none; opacity: 1; }
+.logo .logo-wave { transform-origin: 212px 520px; }
+.logo .logo-wave[data-late] { transform-origin: 240px 610px; animation-delay: -900ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .logo:is([data-motion="wave"], [data-motion="intro"], [data-motion="hover"]:hover) .logo-wave, a:is(:hover, :focus-visible) > .logo[data-motion="hover"] .logo-wave { animation-name: logo-wave; animation-duration: 2600ms; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .logo[data-motion="intro"] .logo-flag { transform-origin: 237px 690px; animation: logo-plant 620ms cubic-bezier(.3,1.4,.5,1) both; }
+  .logo[data-motion="intro"] .logo-unfurl[data-out] { animation: logo-unfurl 620ms cubic-bezier(.3,1.5,.5,1) 520ms both; }
+  .logo[data-motion="intro"] .logo-unfurl[data-first] { animation-delay: 380ms; }
+  .logo[data-motion="intro"] .logo-ray[data-out] { animation: logo-ray 380ms cubic-bezier(.3,1.7,.5,1) calc(900ms + var(--i) * 80ms) both; }
+  .logo[data-motion="intro"] .logo-letter { transform-box: fill-box; transform-origin: 50% 100%; animation: logo-letter 520ms cubic-bezier(.3,1.6,.5,1) calc(300ms + var(--i) * 70ms) both; }
+}
+@keyframes logo-wave { 0%, 100% { transform: skewY(0deg) scaleX(1) } 30% { transform: skewY(-4deg) scaleX(.965) } 65% { transform: skewY(3deg) scaleX(1.015) } }
+@keyframes logo-plant { from { transform: translateY(-150px) rotate(16deg) } 60% { transform: translateY(0) rotate(-5deg) } to { transform: none } }
+@keyframes logo-unfurl { from { transform: scaleX(0) } to { transform: none } }
+@keyframes logo-ray { from { transform: scale(.4); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes logo-letter { from { transform: translateY(60%) scale(.5); opacity: 0 } to { transform: none; opacity: 1 } }
+
+/* Scroll-driven, so there is no script and nothing stays hidden where it isn't supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .wipe { animation: wipe ease-out both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
+  }
+}
+@keyframes reveal { from { transform: translateY(56px) scale(.97) } to { transform: none } }
+@keyframes wipe { from { clip-path: inset(-8px 100% -8px 0) } to { clip-path: inset(-8px -4px -8px 0) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
